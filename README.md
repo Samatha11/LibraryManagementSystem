@@ -62,9 +62,9 @@ LibraryManagementSystem/
 5. When the terminal shows:
    ```text
    Library Management System is running!
-   Open in browser: http://localhost:8080
+   Open in browser: https://librarymanagementsystem-f4pc.onrender.com/
    ```
-   open **http://localhost:8080** in your browser.
+   open https://librarymanagementsystem-f4pc.onrender.com/
 
 ### Alternative: Run from Terminal (Windows)
 
