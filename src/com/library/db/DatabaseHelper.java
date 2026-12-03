@@ -15,8 +15,11 @@ import java.time.LocalDate;
  */
 public class DatabaseHelper {
     // SQLite database file stored inside the project's "database" folder
-    private static final String DB_FOLDER = "database";
-    private static final String DB_URL = "jdbc:sqlite:database/library.db";
+   private static final String DB_FOLDER =
+        System.getenv().getOrDefault("DB_DIR", "database");
+
+private static final String DB_URL =
+        "jdbc:sqlite:" + DB_FOLDER + File.separator + "library.db";
 
     /**
      * Opens and returns a new JDBC Connection to the SQLite database.

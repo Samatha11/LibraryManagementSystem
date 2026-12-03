@@ -28,7 +28,9 @@ import java.util.Map;
  * that serves the HTML/CSS/JS frontend and handles REST API requests.
  */
 public class Main {
-    private static final int PORT = 8080;
+    private static final int PORT = Integer.parseInt(
+        System.getenv().getOrDefault("PORT", "8080")
+);
     private static final Path WEB_ROOT = Paths.get("web").toAbsolutePath().normalize();
     private static final Library library = new Library();
 
@@ -38,7 +40,9 @@ public class Main {
             DatabaseHelper.initializeDatabase();
 
             // 2. Create and configure the built-in Core Java HTTP server
-            HttpServer server = HttpServer.create(new InetSocketAddress(PORT), 0);
+            HttpServer server = HttpServer.create(
+        new InetSocketAddress("0.0.0.0", PORT), 0
+);
 
             // API endpoints connected to our Library service object
             server.createContext("/api/dashboard", Main::handleDashboard);
